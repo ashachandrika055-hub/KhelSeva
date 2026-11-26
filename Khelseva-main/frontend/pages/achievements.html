@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KhelSeva - Achievements</title>
+
+    <link rel="stylesheet" href="../css/achievements.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Unica+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .achievement-content {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .achievement-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .points-card {
+            padding: 20px 30px;
+            border-radius: 15px;
+            background: #f3f3f3;
+            text-align: center;
+        }
+
+        .points-card h3 {
+            margin: 0 0 8px;
+        }
+
+        .points-card p {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .achievement-card {
+            padding: 25px;
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .achievement-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .achievement-card h3 {
+            margin: 10px 0;
+        }
+
+        .achievement-card p {
+            margin: 10px 0;
+        }
+
+        .achievement-points {
+            font-weight: 700;
+        }
+
+        .achievement-card button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        .achievement-card button:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        #achievementMessage {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="achievement-page">
+
+    <header>
+        <div class="container">
+
+            <a href="./homepage.html" class="logo">
+                <img src="../../public/images/khelsevaremovebgpreview-1@2x.png"
+                     alt="KhelSeva Logo">
+                KHELSEVA
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="./homepage.html">Home</a></li>
+                    <li>
+                        <a href="./achievements.html" class="active">
+                            Achievements
+                        </a>
+                    </li>
+                    <li><a href="./leaderboard.html">Leaderboard</a></li>
+                    <li><a href="./profile.html">Profile</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+        <section class="achievement-content">
+
+            <h2>Achievements</h2>
+
+            <p>
+                Complete activities, stay active, and earn reward points
+                on KhelSeva.
+            </p>
+
+            <div class="achievement-summary">
+
+                <div>
+                    <h3>Your Progress</h3>
+                    <p id="achievementMessage">
+                        Loading your progress...
+                    </p>
+                </div>
+
+                <div class="points-card">
+                    <h3>Total Reward Points</h3>
+                    <p id="totalPoints">0</p>
+                </div>
+
+            </div>
+
+            <div class="achievement-grid">
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">🏃</div>
+                    <h3>First Activity</h3>
+                    <p>Complete your first sports activity.</p>
+                    <p class="achievement-points">Reward: 10 points</p>
+                    <button type="button" class="achievement-button"
+                            data-achievement="firstActivity">
+                        Complete Activity
+                    </button>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">🎯</div>
+                    <h3>Stay Consistent</h3>
+                    <p>Participate in activities regularly.</p>
+                    <p class="achievement-points">Reward: 20 points</p>
+                    <button type="button" class="achievement-button"
+                            data-achievement="stayConsistent">
+                        Complete Activity
+                    </button>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">🏆</div>
+                    <h3>Sports Champion</h3>
+                    <p>Reach a milestone in your sports journey.</p>
+                    <p class="achievement-points">Reward: 50 points</p>
+                    <button type="button" class="achievement-button"
+                            data-achievement="sportsChampion">
+                        Complete Activity
+                    </button>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">🤝</div>
+                    <h3>Team Player</h3>
+                    <p>Take part in a team sports activity.</p>
+                    <p class="achievement-points">Reward: 15 points</p>
+                    <button type="button" class="achievement-button"
+                            data-achievement="teamPlayer">
+                        Complete Activity
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            © 2026 KhelSeva. All rights reserved.
+        </div>
+    </footer>
+
+</div>
+
+<script>
+    const totalPointsElement = document.getElementById('totalPoints');
+    const achievementMessage = document.getElementById('achievementMessage');
+
+    async function loadUserProgress() {
+        try {
+            const response = await fetch('/api/auth/me', {
+                credentials: 'include'
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                achievementMessage.textContent =
+                    'Please log in to view your achievements.';
+                return;
+            }
+
+            const user = data.user || data;
+
+            totalPointsElement.textContent =
+                user.rewardPoints ?? 0;
+
+            const completed = user.completedAchievements || [];
+
+            document.querySelectorAll('.achievement-button').forEach(button => {
+                const id = button.dataset.achievement;
+
+                if (completed.some(item => item.achievementId === id)) {
+                    button.textContent = 'Completed';
+                    button.disabled = true;
+                }
+            });
+
+            achievementMessage.textContent =
+                'Complete achievements to earn reward points.';
+
+        } catch (error) {
+            achievementMessage.textContent =
+                'Unable to load your progress.';
+        }
+    }
+
+    document.querySelectorAll('.achievement-button').forEach(button => {
+        button.addEventListener('click', async () => {
+            const achievementId = button.dataset.achievement;
+
+            button.disabled = true;
+            achievementMessage.textContent = 'Completing achievement...';
+
+            try {
+                const response = await fetch('/api/achievements/complete', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ achievementId })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Unable to complete achievement.');
+                }
+
+                totalPointsElement.textContent = data.rewardPoints;
+                button.textContent = 'Completed';
+
+                achievementMessage.textContent =
+                    `Congratulations! You earned ${data.awardedPoints} points.`;
+
+            } catch (error) {
+                achievementMessage.textContent = error.message;
+                button.disabled = false;
+            }
+        });
+    });
+
+    loadUserProgress();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhelSeva - Homepage</title>
+
+    <link rel="stylesheet" href="../css/homepage.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Unica+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="homepage">
+
+        <header>
+            <div class="container">
+
+                <a href="./homepage.html" class="logo">
+                    <img src="../../public/images/khelsevaremovebgpreview-1@2x.png" alt="KhelSeva Logo">
+                    KHELSEVA
+                </a>
+
+                <nav>
+                    <ul>
+                        <li>
+                            <a href="./homepage.html" class="active">Home</a>
+                        </li>
+
+                        <li>
+                            <a href="./achievements.html">Achievements</a>
+                        </li>
+
+                        <!-- NEW ACTIVITIES LINK -->
+                        <li>
+                            <a href="./activities.html">Activities</a>
+                        </li>
+
+                        <li>
+                            <a href="./leaderboard.html">Leaderboard</a>
+                        </li>
+
+                        <li>
+                            <a href="./profile.html">Profile</a>
+                        </li>
+
+                        <li>
+                            <a href="#" id="logoutButton">Logout</a>
+                        </li>
+                        <li><a href="./progress.html">Progress</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+        </header>
+
+        <main>
+            <section class="coach-section">
+                <div class="container">
+
+                    <div class="coach-info">
+                        <h2>My Coach</h2>
+
+                        <div class="coach-profile" data-coach-profile>
+
+                            <img
+                                data-coach-image
+                                src="../../public/images/ellipse-3@2x.png"
+                                alt="Coach profile"
+                            >
+
+                            <div>
+                                <h3 data-coach-name></h3>
+                                <h4 data-coach-sport></h4>
+                                <p data-coach-bio></p>
+                                <p data-coach-empty hidden></p>
+
+                                <a
+                                    href="./lets-learn.html"
+                                    class="btn"
+                                    data-coach-learning
+                                    hidden
+                                >
+                                    Let's Start Learning
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="news-feed">
+                        <h2>Sports News</h2>
+
+                        <p>
+                            Stay in the game: Catch the latest Sports News
+                            from around the World!
+                        </p>
+
+                        <div class="news-grid">
+
+                            <a
+                                href="https://english.kyodonews.net/news/2024/06/afa0e7d60b2a-update1-basketball-japan-sweeps-australia-in-womens-olympic-warm-up-series.html"
+                                class="news-item"
+                            >
+                                <img
+                                    src="../../public/images/rectangle-26@2x.png"
+                                    alt="News Image"
+                                >
+
+                                <div class="news-overlay">
+                                    <p>
+                                        Japan sweeps Australia in women's
+                                        Olympic warm-up series
+                                    </p>
+                                </div>
+                            </a>
+
+                            <a
+                                href="https://timesofindia.indiatimes.com/sports/more-sports/others/basketball-is-labour-game-in-india-national-coach-matic/articleshow/109100951.cms"
+                                class="news-item"
+                            >
+                                <img
+                                    src="../../public/images/rectangle-27@2x.png"
+                                    alt="News Image"
+                                >
+
+                                <div class="news-overlay">
+                                    <p>
+                                        Basketball is 'labour game' in India:
+                                        National coach Matic
+                                    </p>
+                                </div>
+                            </a>
+
+                            <a
+                                href="https://edition.cnn.com/2024/06/21/sport/olivier-rioux-tallest-college-basketball-player-cec/index.html"
+                                class="news-item"
+                            >
+                                <img
+                                    src="../../public/images/rectangle-28@2x.png"
+                                    alt="News Image"
+                                >
+
+                                <div class="news-overlay">
+                                    <p>
+                                        At 7'9", he's about to become the
+                                        tallest college basketball player ever
+                                    </p>
+                                </div>
+                            </a>
+
+                            <a
+                                href="https://olympics.com/en/news/scott-flemming-new-india-men-basketball-head-coach"
+                                class="news-item"
+                            >
+                                <img
+                                    src="../../public/images/rectangle-29@2x.png"
+                                    alt="News Image"
+                                >
+
+                                <div class="news-overlay">
+                                    <p>
+                                        Scott Flemming appointed head coach
+                                        of India men's basketball team
+                                    </p>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                © 2026 KhelSeva. All rights reserved.
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const logoutButton = document.getElementById('logoutButton');
+
+        logoutButton.addEventListener('click', async function (event) {
+            event.preventDefault();
+
+            logoutButton.textContent = 'Logging out...';
+
+            try {
+                const response = await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    window.location.href = './login.html';
+                } else {
+                    logoutButton.textContent = 'Logout';
+                    alert('Logout failed. Please try again.');
+                }
+
+            } catch (error) {
+                logoutButton.textContent = 'Logout';
+                alert('Unable to connect to the server.');
+            }
+        });
+    </script>
+
+</body>
+</html>

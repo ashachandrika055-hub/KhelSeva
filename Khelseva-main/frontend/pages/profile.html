@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhelSeva - Profile</title>
+
+    <link rel="stylesheet" href="../css/profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Unica+One:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="profile-page">
+
+    <header>
+        <div class="container">
+            <a href="./homepage.html" class="logo">
+                <img src="../../public/images/khelsevaremovebgpreview-1@2x.png" alt="KhelSeva Logo">
+                KHELSEVA
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="./homepage.html">Home</a></li>
+                    <li><a href="./achievements.html">Achievements</a></li>
+                    <li><a href="./leaderboard.html">Leaderboard</a></li>
+                    <li><a href="./profile.html" class="active">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="profile-section">
+            <div class="container">
+
+                <h2>
+                    My Profile
+                    <button type="button" class="edit-profile"
+                            id="editProfileButton"
+                            aria-label="Edit profile">
+                        <img src="../../public/images/mdipenciloutline.svg" alt="">
+                    </button>
+                </h2>
+
+                <div class="profile-content">
+
+                    <div class="profile-info">
+                        <div class="info-group">
+                            <p><strong>Name:</strong> <span id="profileName">Loading...</span></p>
+                            <p><strong>Sports:</strong> <span id="profileSport">-</span></p>
+                        </div>
+
+                        <div class="info-group">
+                            <p><strong>Gender:</strong> <span id="profileGender">-</span></p>
+                            <p><strong>Age:</strong> <span id="profileAge">-</span></p>
+                        </div>
+
+                        <div class="info-group">
+                            <p><strong>Height:</strong> <span id="profileHeight">-</span></p>
+                            <p><strong>Weight:</strong> <span id="profileWeight">-</span></p>
+                        </div>
+
+                        <div class="info-group">
+                            <p><strong>Reward Points:</strong> <span id="profileRewards">0</span></p>
+                            <p><strong>Language:</strong> <span id="profileLanguage">-</span></p>
+                        </div>
+
+                        <div class="info-group">
+                            <p><strong>State:</strong> <span id="profileState">-</span></p>
+                            <p><strong>City:</strong> <span id="profileCity">-</span></p>
+                        </div>
+                    </div>
+
+                    <form id="profileEditForm" class="profile-edit-form" hidden>
+                        <div class="edit-fields">
+
+                            <label>First name
+                                <input name="firstName" required maxlength="80">
+                            </label>
+
+                            <label>Last name
+                                <input name="lastName" required maxlength="80">
+                            </label>
+
+                            <label>Sport
+                                <select name="sport">
+                                    <option value="">Select a sport</option>
+                                    <option value="Basketball">Basketball</option>
+                                    <option value="Football">Football</option>
+                                    <option value="Cricket">Cricket</option>
+                                    <option value="Volleyball">Volleyball</option>
+                                    <option value="Badminton">Badminton</option>
+                                </select>
+                            </label>
+
+                            <label>Gender
+                                <input name="gender" maxlength="40">
+                            </label>
+
+                            <label>Age
+                                <input name="age" type="number" min="1" max="120">
+                            </label>
+
+                            <label>Height (cm)
+                                <input name="height" type="number" min="1" max="300">
+                            </label>
+
+                            <label>Weight
+                                <input name="weight" maxlength="30">
+                            </label>
+
+                            <label>Language
+                                <input name="language" maxlength="80">
+                            </label>
+
+                            <label>State
+                                <input name="state" maxlength="80">
+                            </label>
+
+                            <label>City
+                                <input name="city" maxlength="100">
+                            </label>
+
+                            <label>Mobile number
+                                <input name="mobileNumber" type="tel" required maxlength="30">
+                            </label>
+
+                        </div>
+
+                        <div class="edit-actions">
+                            <button type="submit" id="saveProfileButton">
+                                Save changes
+                            </button>
+
+                            <button type="button" id="cancelEditButton">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+
+                    <p id="profileMessage"
+                       class="profile-message"
+                       role="status"
+                       aria-live="polite"></p>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            © 2026 KhelSeva. All rights reserved.
+        </div>
+    </footer>
+
+</div>
+
+<script>
+    const profileForm = document.getElementById('profileEditForm');
+    const profileMessage = document.getElementById('profileMessage');
+    const editProfileButton = document.getElementById('editProfileButton');
+    const saveProfileButton = document.getElementById('saveProfileButton');
+
+    const profileFields = [
+        'firstName',
+        'lastName',
+        'mobileNumber',
+        'sport',
+        'gender',
+        'age',
+        'height',
+        'weight',
+        'language',
+        'state',
+        'city'
+    ];
+
+    let currentUser = null;
+
+    // Display user information
+    function showProfile(user) {
+        currentUser = user;
+
+        document.getElementById('profileName').textContent =
+            `${user.firstName || ''} ${user.lastName || ''}`.trim() || '-';
+
+        document.getElementById('profileSport').textContent = user.sport || '-';
+        document.getElementById('profileGender').textContent = user.gender || '-';
+        document.getElementById('profileAge').textContent =
+            user.age ? `${user.age} Years` : '-';
+
+        document.getElementById('profileHeight').textContent =
+            user.height ? `${user.height} cm` : '-';
+
+        document.getElementById('profileWeight').textContent = user.weight || '-';
+        document.getElementById('profileRewards').textContent = user.rewardPoints ?? 0;
+        document.getElementById('profileLanguage').textContent = user.language || '-';
+        document.getElementById('profileState').textContent = user.state || '-';
+        document.getElementById('profileCity').textContent = user.city || '-';
+
+        profileFields.forEach(field => {
+            profileForm.elements[field].value = user[field] ?? '';
+        });
+    }
+
+    // Load profile from MongoDB through backend
+    async function loadProfile() {
+        try {
+            const response = await fetch('/api/auth/me', {
+                credentials: 'include'
+            });
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+                window.location.href = './login.html';
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Unable to load profile');
+            }
+
+            showProfile(data.user);
+
+        } catch (error) {
+            profileMessage.textContent =
+                error.message || 'Unable to connect to server.';
+        }
+    }
+
+    // Open edit form
+    editProfileButton.addEventListener('click', () => {
+        profileMessage.textContent = '';
+        profileForm.hidden = false;
+        editProfileButton.hidden = true;
+    });
+
+    // Cancel editing
+    document.getElementById('cancelEditButton').addEventListener('click', () => {
+        if (currentUser) {
+            showProfile(currentUser);
+        }
+
+        profileForm.hidden = true;
+        editProfileButton.hidden = false;
+        profileMessage.textContent = '';
+    });
+
+    // Save updated profile
+    profileForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        saveProfileButton.disabled = true;
+        profileMessage.textContent = 'Saving changes...';
+
+        const updates = Object.fromEntries(
+            profileFields.map(field => [
+                field,
+                profileForm.elements[field].value.trim()
+            ])
+        );
+
+        updates.age = updates.age ? Number(updates.age) : null;
+        updates.height = updates.height ? Number(updates.height) : null;
+
+        try {
+            const response = await fetch('/api/users/me', {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify(updates)
+            });
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+                window.location.href = './login.html';
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Unable to update profile');
+            }
+
+            showProfile(data.user);
+
+            profileForm.hidden = true;
+            editProfileButton.hidden = false;
+
+            profileMessage.textContent = 'Profile updated successfully!';
+
+        } catch (error) {
+            profileMessage.textContent =
+                error.message || 'Unable to connect to server.';
+        } finally {
+            saveProfileButton.disabled = false;
+        }
+    });
+
+    // Start loading profile
+    loadProfile();
+</script>
+
+</body>
+</html>

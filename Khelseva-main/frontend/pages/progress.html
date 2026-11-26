@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KhelSeva - Daily Progress</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7f5;
+    color: #26352d;
+}
+
+header {
+    background: #176b45;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h2 {
+    font-size: 23px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    color: #176b45;
+    font-size: 30px;
+}
+
+.heading p {
+    color: #777;
+    margin-top: 5px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #777;
+    font-weight: 500;
+}
+
+.card .number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #176b45;
+    margin: 12px 0;
+}
+
+.card small {
+    color: #888;
+}
+
+.progress-card,
+.activity-section,
+.chart-section {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.progress-card h2,
+.activity-section h2,
+.chart-section h2 {
+    color: #176b45;
+    margin-bottom: 15px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 18px;
+    background: #e4e9e5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #25a366;
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+.chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 12px;
+    height: 220px;
+    padding: 20px 5px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.chart-day {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.bar-area {
+    height: 160px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.bar {
+    width: 65%;
+    max-width: 45px;
+    min-height: 4px;
+    background: #25a366;
+    border-radius: 7px 7px 0 0;
+    transition: height 0.4s;
+}
+
+.chart-day small {
+    color: #777;
+    font-size: 12px;
+}
+
+.chart-day span {
+    font-size: 11px;
+    color: #176b45;
+    font-weight: 600;
+}
+
+.activity-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-item strong {
+    display: block;
+}
+
+.activity-item small {
+    color: #777;
+}
+
+.points {
+    color: #176b45;
+    font-weight: 600;
+}
+
+#message {
+    margin-top: 20px;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    .card .number {
+        font-size: 27px;
+    }
+
+    .chart {
+        gap: 5px;
+    }
+
+    .bar {
+        width: 80%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>KHELSEVA</h2>
+
+    <nav>
+        <a href="./homepage.html">Home</a>
+        <a href="./activities.html">Activities</a>
+        <a href="./achievements.html">Achievements</a>
+        <a href="./leaderboard.html">Leaderboard</a>
+        <a href="./profile.html">Profile</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Daily Progress Dashboard</h1>
+        <p>Track your sports activities and fitness progress.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Today's Activity</h3>
+            <div class="number" id="todayMinutes">0</div>
+            <small>Minutes completed</small>
+        </div>
+
+        <div class="card">
+            <h3>Activities Completed</h3>
+            <div class="number" id="activityCount">0</div>
+            <small>Total recorded activities</small>
+        </div>
+
+        <div class="card">
+            <h3>Activity Points</h3>
+            <div class="number" id="activityPoints">0</div>
+            <small>Points from activities</small>
+        </div>
+
+        <div class="card">
+            <h3>This Week</h3>
+            <div class="number" id="weeklyMinutes">0</div>
+            <small>Minutes completed</small>
+        </div>
+
+        <div class="card">
+            <h3>Current Streak 🔥</h3>
+            <div class="number" id="currentStreak">0</div>
+            <small>Consecutive active days</small>
+        </div>
+
+        <div class="card">
+            <h3>Best Streak 🏆</h3>
+            <div class="number" id="bestStreak">0</div>
+            <small>Longest active streak</small>
+        </div>
+
+    </div>
+
+    <div class="progress-card">
+        <h2>Daily Fitness Goal</h2>
+        <p id="goalText">0 of 60 minutes completed</p>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p id="goalMessage">Start your activity today!</p>
+    </div>
+
+    <div class="chart-section">
+        <h2>Weekly Activity Chart</h2>
+        <p>Minutes of activity for each day this week.</p>
+
+        <div class="chart" id="weeklyChart"></div>
+    </div>
+
+    <div class="activity-section">
+        <h2>Recent Activities</h2>
+        <div id="activityList">Loading activities...</div>
+        <p id="message"></p>
+    </div>
+
+</div>
+
+<script>
+const API = '/api/activities/my';
+const DAILY_GOAL = 60;
+
+function getActivityDate(activity) {
+    return new Date(activity.activityDate || activity.createdAt);
+}
+
+function dateKey(date) {
+    return date.getFullYear() + '-' +
+        String(date.getMonth() + 1).padStart(2, '0') + '-' +
+        String(date.getDate()).padStart(2, '0');
+}
+
+function getStartOfDay(date) {
+    const result = new Date(date);
+    result.setHours(0, 0, 0, 0);
+    return result;
+}
+
+function getStreaks(activeDates) {
+    const sortedDates = [...activeDates].sort();
+
+    if (sortedDates.length === 0) {
+        return { current: 0, best: 0 };
+    }
+
+    let best = 1;
+    let currentRun = 1;
+
+    for (let i = 1; i < sortedDates.length; i++) {
+        const previous = new Date(sortedDates[i - 1]);
+        const current = new Date(sortedDates[i]);
+
+        const difference = Math.round(
+            (current - previous) / (1000 * 60 * 60 * 24)
+        );
+
+        if (difference === 1) {
+            currentRun++;
+            best = Math.max(best, currentRun);
+        } else if (difference > 1) {
+            currentRun = 1;
+        }
+    }
+
+    const today = dateKey(new Date());
+    const yesterdayDate = new Date();
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+    const yesterday = dateKey(yesterdayDate);
+
+    const lastDate = sortedDates[sortedDates.length - 1];
+
+    let currentStreak = 0;
+
+    if (lastDate === today || lastDate === yesterday) {
+        currentStreak = currentRun;
+    }
+
+    return {
+        current: currentStreak,
+        best: best
+    };
+}
+
+function renderWeeklyChart(dailyMinutes) {
+    const chart = document.getElementById('weeklyChart');
+    chart.innerHTML = '';
+
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const today = new Date();
+    const start = new Date(today);
+
+    start.setDate(today.getDate() - today.getDay());
+    start.setHours(0, 0, 0, 0);
+
+    const maximum = Math.max(...dailyMinutes, 60);
+
+    days.forEach((day, index) => {
+        const date = new Date(start);
+        date.setDate(start.getDate() + index);
+
+        const minutes = dailyMinutes[index];
+        const height = Math.max((minutes / maximum) * 100, 3);
+
+        const item = document.createElement('div');
+        item.className = 'chart-day';
+
+        item.innerHTML = `
+            <span>${minutes}m</span>
+            <div class="bar-area">
+                <div class="bar" style="height:${height}%"></div>
+            </div>
+            <small>${day}</small>
+        `;
+
+        chart.appendChild(item);
+    });
+}
+
+async function loadProgress() {
+    const list = document.getElementById('activityList');
+
+    try {
+        const response = await fetch(API, {
+            credentials: 'include'
+        });
+
+        if (response.status === 401) {
+            window.location.href = './login.html';
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error('Could not load activities');
+        }
+
+        const data = await response.json();
+
+        const activities = Array.isArray(data)
+            ? data
+            : data.activities || data.data || [];
+
+        const today = new Date();
+        const todayKey = dateKey(today);
+
+        let todayMinutes = 0;
+        let weeklyMinutes = 0;
+        let totalPoints = 0;
+
+        const activeDates = new Set();
+        const dailyMinutes = [0, 0, 0, 0, 0, 0, 0];
+
+        activities.forEach(activity => {
+            const minutes = Number(activity.durationMinutes) || 0;
+            const points = Number(activity.points) || 0;
+            const date = getActivityDate(activity);
+
+            if (isNaN(date.getTime())) return;
+
+            totalPoints += points;
+
+            const key = dateKey(date);
+            activeDates.add(key);
+
+            if (key === todayKey) {
+                todayMinutes += minutes;
+            }
+
+            const startOfWeek = new Date(today);
+            startOfWeek.setDate(today.getDate() - today.getDay());
+            startOfWeek.setHours(0, 0, 0, 0);
+
+            if (date >= startOfWeek && date <= today) {
+                weeklyMinutes += minutes;
+                dailyMinutes[date.getDay()] += minutes;
+            }
+        });
+
+        document.getElementById('todayMinutes').textContent =
+            todayMinutes;
+
+        document.getElementById('activityCount').textContent =
+            activities.length;
+
+        document.getElementById('activityPoints').textContent =
+            totalPoints;
+
+        document.getElementById('weeklyMinutes').textContent =
+            weeklyMinutes;
+
+        const streaks = getStreaks(activeDates);
+
+        document.getElementById('currentStreak').textContent =
+            streaks.current;
+
+        document.getElementById('bestStreak').textContent =
+            streaks.best;
+
+        const percentage = Math.min(
+            (todayMinutes / DAILY_GOAL) * 100,
+            100
+        );
+
+        document.getElementById('progressFill').style.width =
+            percentage + '%';
+
+        document.getElementById('goalText').textContent =
+            `${todayMinutes} of ${DAILY_GOAL} minutes completed`;
+
+        document.getElementById('goalMessage').textContent =
+            todayMinutes >= DAILY_GOAL
+                ? 'Congratulations! Daily goal completed!'
+                : `${DAILY_GOAL - todayMinutes} minutes left to reach your goal.`;
+
+        renderWeeklyChart(dailyMinutes);
+
+        if (activities.length === 0) {
+            list.innerHTML = '<p>No activities recorded yet.</p>';
+            return;
+        }
+
+        list.innerHTML = activities.slice(0, 10).map(activity => {
+            const date = getActivityDate(activity);
+
+            return `
+                <div class="activity-item">
+                    <div>
+                        <strong>${escapeHTML(activity.sport || 'Sport')}</strong>
+                        <small>
+                            ${escapeHTML(activity.activityType || 'Activity')}
+                            · ${Number(activity.durationMinutes) || 0} minutes
+                            · ${date.toLocaleDateString()}
+                        </small>
+                    </div>
+
+                    <div class="points">
+                        +${Number(activity.points) || 0} points
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+    } catch (error) {
+        list.innerHTML = '';
+        document.getElementById('message').textContent =
+            'Unable to load progress. Please check your server and login.';
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[character]);
+}
+
+loadProgress();
+</script>
+
+</body>
+</html>

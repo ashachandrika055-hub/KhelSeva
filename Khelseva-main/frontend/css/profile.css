@@ -1,0 +1,211 @@
+/* profile.css */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #000;
+  color: #fff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header Styling */
+header {
+  background-color: #fff;
+  padding: 20px 0;
+  position: fixed;
+  width: 100%;
+  z-index: 100; 
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #000;
+  font-family: 'Unica One', cursive;
+  font-size: 24px;
+}
+
+.logo img {
+  height: 60px;
+  margin-right: 10px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+
+nav li {
+  margin-left: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+nav a.active,
+nav a:hover {
+  color: #F05454; 
+}
+
+/* Main Content Styling */
+main {
+  padding-top: 80px; 
+  min-height: calc(100vh - 120px);
+}
+
+/* Profile Section Styling */
+.profile-section {
+  padding: 40px 0;
+}
+
+.profile-section h2 {
+  color: #fff;
+  margin-bottom: 30px;
+  display: flex; /* Allow for inline-block edit button */
+  align-items: center;
+}
+
+.edit-profile {
+  margin-left: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.edit-profile img {
+  width: 30px;
+  height: 30px;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.edit-profile:hover img {
+  opacity: 1;
+}
+
+.profile-content {
+  display: flex;
+  align-items: flex-start;
+  background-color: #111;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.profile-picture {
+  width: 250px;
+  margin-right: 30px;
+}
+
+.profile-picture img {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.info-group {
+  margin-bottom: 20px;
+}
+
+.info-group p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.info-group strong {
+  color: #F05454;
+}
+
+.profile-edit-form {
+  flex: 1;
+}
+
+.profile-edit-form[hidden] {
+  display: none;
+}
+
+.edit-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.edit-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #F05454;
+  font-weight: 600;
+}
+
+.edit-fields input,
+.edit-fields select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background: #1b1b1b;
+  color: #fff;
+  font: inherit;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.edit-actions button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 5px;
+  background: #F05454;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.edit-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.profile-message {
+  margin-top: 12px;
+}
+
+/* Footer Styling */
+footer {
+  background-color: #111;
+  padding: 20px 0;
+  text-align: center;
+  margin-top: 40px;
+}

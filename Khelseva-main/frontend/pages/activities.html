@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KhelSeva - Sports Activities</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Unica+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        header {
+            background: #172b4d;
+            color: white;
+            padding: 15px 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-family: 'Unica One', cursive;
+            font-size: 25px;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            padding: 0;
+            margin: 0;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a.active {
+            color: #ffd166;
+        }
+
+        main {
+            padding: 40px 0;
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        .activity-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #172b4d;
+            color: white;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .points-box {
+            margin-bottom: 20px;
+            padding: 18px;
+            background: #fff3cd;
+            border-radius: 10px;
+        }
+
+        .points-box strong {
+            font-size: 25px;
+        }
+
+        #activityMessage {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .activity-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-item h3 {
+            margin: 0 0 5px;
+            font-size: 16px;
+        }
+
+        .activity-item p {
+            margin: 5px 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        footer {
+            padding: 20px 0;
+            text-align: center;
+            background: #172b4d;
+            color: white;
+            font-size: 13px;
+        }
+
+        @media (max-width: 750px) {
+            .activity-layout {
+                grid-template-columns: 1fr;
+            }
+
+            header .container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+
+        <a href="./homepage.html" class="logo">
+            <img src="../../public/images/khelsevaremovebgpreview-1@2x.png"
+                 alt="KhelSeva Logo">
+            KHELSEVA
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="./homepage.html">Home</a></li>
+                <li><a href="./achievements.html">Achievements</a></li>
+                <li><a href="./activities.html" class="active">Activities</a></li>
+                <li><a href="./leaderboard.html">Leaderboard</a></li>
+                <li><a href="./profile.html">Profile</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+    <div class="container">
+
+        <h1>Daily Sports Activities</h1>
+        <p>Record your sports activities and earn reward points.</p>
+
+        <div class="activity-layout">
+
+            <section class="card">
+                <h2>Record Activity</h2>
+
+                <div class="points-box">
+                    Points earned:
+                    <strong id="pointsPreview">0</strong>
+                    <p>1 point for every 10 minutes, up to 30 points per activity.</p>
+                </div>
+
+                <form id="activityForm">
+
+                    <label for="sport">Choose Sport</label>
+                    <select id="sport" required>
+                        <option value="">Select sport</option>
+                        <option value="Badminton">Badminton</option>
+                        <option value="Cricket">Cricket</option>
+                        <option value="Football">Football</option>
+                        <option value="Running">Running</option>
+                        <option value="Walking">Walking</option>
+                        <option value="Cycling">Cycling</option>
+                        <option value="Basketball">Basketball</option>
+                        <option value="Yoga">Yoga</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="activityType">Activity Type</label>
+                    <select id="activityType" required>
+                        <option value="">Select activity</option>
+                        <option value="Practice">Practice</option>
+                        <option value="Training">Training</option>
+                        <option value="Workout">Workout</option>
+                        <option value="Match">Match</option>
+                        <option value="Recreational">Recreational</option>
+                    </select>
+
+                    <label for="duration">Duration (minutes)</label>
+                    <input
+                        type="number"
+                        id="duration"
+                        min="1"
+                        max="600"
+                        placeholder="Enter minutes"
+                        required
+                    >
+
+                    <button type="submit" id="submitActivity">
+                        Save Activity
+                    </button>
+
+                    <p id="activityMessage" role="status"></p>
+
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>My Activities</h2>
+                <div id="activityList">
+                    Loading activities...
+                </div>
+            </section>
+
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 KhelSeva. All rights reserved.
+    </div>
+</footer>
+
+<script>
+    const activityForm = document.getElementById('activityForm');
+    const sportInput = document.getElementById('sport');
+    const activityTypeInput = document.getElementById('activityType');
+    const durationInput = document.getElementById('duration');
+    const pointsPreview = document.getElementById('pointsPreview');
+    const activityMessage = document.getElementById('activityMessage');
+    const activityList = document.getElementById('activityList');
+    const submitButton = document.getElementById('submitActivity');
+
+    function calculatePoints(minutes) {
+        return Math.min(Math.floor(minutes / 10), 30);
+    }
+
+    durationInput.addEventListener('input', () => {
+        const minutes = Number(durationInput.value);
+
+        pointsPreview.textContent =
+            minutes > 0 ? calculatePoints(minutes) : 0;
+    });
+
+    async function loadActivities() {
+        try {
+            const response = await fetch('/api/activities/my', {
+                credentials: 'include'
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                activityList.textContent =
+                    data.message || 'Please log in to view activities.';
+                return;
+            }
+
+            const activities = data.activities || [];
+
+            if (activities.length === 0) {
+                activityList.textContent = 'No activities recorded yet.';
+                return;
+            }
+
+            activityList.innerHTML = '';
+
+            activities.forEach(activity => {
+                const item = document.createElement('div');
+                item.className = 'activity-item';
+
+                const title = document.createElement('h3');
+                title.textContent =
+                    `${activity.sport} - ${activity.activityType}`;
+
+                const duration = document.createElement('p');
+                duration.textContent =
+                    `Duration: ${activity.durationMinutes} minutes`;
+
+                const points = document.createElement('p');
+                points.textContent =
+                    `Points earned: ${activity.points}`;
+
+                const date = document.createElement('p');
+                date.textContent = activity.createdAt
+                    ? new Date(activity.createdAt).toLocaleString()
+                    : '';
+
+                item.appendChild(title);
+                item.appendChild(duration);
+                item.appendChild(points);
+                item.appendChild(date);
+
+                activityList.appendChild(item);
+            });
+
+        } catch (error) {
+            activityList.textContent = 'Unable to load activities.';
+        }
+    }
+
+    activityForm.addEventListener('submit', async event => {
+        event.preventDefault();
+
+        submitButton.disabled = true;
+        activityMessage.textContent = 'Saving activity...';
+
+        try {
+            const response = await fetch('/api/activities/add', {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    sport: sportInput.value,
+                    activityType: activityTypeInput.value,
+                    durationMinutes: Number(durationInput.value)
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Unable to save activity.');
+            }
+
+            activityMessage.textContent =
+                `Activity saved! You earned ${data.awardedPoints} points.`;
+
+            activityForm.reset();
+            pointsPreview.textContent = '0';
+
+            await loadActivities();
+
+        } catch (error) {
+            activityMessage.textContent = error.message;
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+
+    loadActivities();
+</script>
+
+</body>
+</html>

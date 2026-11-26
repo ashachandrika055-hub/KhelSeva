@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhelSeva - Leaderboard</title>
+
+    <link rel="stylesheet" href="../css/leaderboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Unica+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="leaderboard-page">
+
+    <header>
+        <div class="container">
+            <a href="./homepage.html" class="logo">
+                <img src="../../public/images/khelsevaremovebgpreview-1@2x.png"
+                     alt="KhelSeva Logo">
+                KHELSEVA
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="./homepage.html">Home</a></li>
+                    <li><a href="./achievements.html">Achievements</a></li>
+                    <li><a href="./leaderboard.html" class="active">Leaderboard</a></li>
+                    <li><a href="./profile.html">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="leaderboard-section">
+            <div class="container">
+
+                <h2>Leaderboard</h2>
+
+                <p id="leaderboardMessage">Loading leaderboard...</p>
+
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Player</th>
+                            <th>Today</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leaderboardBody"></tbody>
+                </table>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            © 2026 KhelSeva. All rights reserved.
+        </div>
+    </footer>
+
+</div>
+
+<script>
+    const leaderboardBody = document.getElementById('leaderboardBody');
+    const leaderboardMessage = document.getElementById('leaderboardMessage');
+
+    async function loadLeaderboard() {
+        try {
+            const response = await fetch('/api/leaderboard', {
+                credentials: 'include'
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Failed to load leaderboard');
+            }
+
+            // Your API returns users, not leaderboard
+            const players = data.users || data.leaderboard || [];
+
+            leaderboardBody.innerHTML = '';
+
+            if (!Array.isArray(players) || players.length === 0) {
+                leaderboardMessage.textContent = 'No players found yet.';
+                return;
+            }
+
+            // Sort players by total reward points
+            players.sort((a, b) =>
+                (b.rewardPoints || 0) - (a.rewardPoints || 0)
+            );
+
+            leaderboardMessage.textContent = '';
+
+            players.forEach((player, index) => {
+                const row = document.createElement('tr');
+
+                const positionCell = document.createElement('td');
+                positionCell.textContent = index + 1;
+
+                const playerCell = document.createElement('td');
+                playerCell.textContent =
+                    player.name ||
+                    `${player.firstName || ''} ${player.lastName || ''}`.trim();
+
+                const todayCell = document.createElement('td');
+                todayCell.textContent = player.todayPoints ?? '—';
+
+                const totalCell = document.createElement('td');
+                totalCell.textContent =
+                    player.rewardPoints ?? player.totalPoints ?? 0;
+
+                row.appendChild(positionCell);
+                row.appendChild(playerCell);
+                row.appendChild(todayCell);
+                row.appendChild(totalCell);
+
+                leaderboardBody.appendChild(row);
+            });
+
+        } catch (error) {
+            leaderboardMessage.textContent =
+                error.message || 'Unable to load leaderboard.';
+        }
+    }
+
+    loadLeaderboard();
+</script>
+
+</body>
+</html>
